@@ -18,8 +18,10 @@ public class ShoppingCart {
      * @param quantity  MenuItem의 수량
      */
     public void addCart(MenuItem menuItem, int quantity) {
-        cart.put(menuItem, quantity);
-        System.out.println(menuItem.getName() + " "+ quantity + "개를 장바구니에 추가 하였습니다.");
+        Integer defaultQuantity = cart.getOrDefault(menuItem, 0);
+        int addQuantity = defaultQuantity + quantity;
+        cart.put(menuItem, addQuantity);
+        System.out.println(menuItem.getName() + " "+ addQuantity + "개를 장바구니에 추가 하였습니다.");
     }
 
     /**

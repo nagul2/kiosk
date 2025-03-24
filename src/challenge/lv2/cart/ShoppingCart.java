@@ -1,4 +1,7 @@
-package challenge.lv2;
+package challenge.lv2.cart;
+
+import challenge.lv2.discount.DiscountPolicy;
+import challenge.lv2.Menu.MenuItem;
 
 import java.util.*;
 import java.util.stream.IntStream;
@@ -8,27 +11,28 @@ import static challenge.util.PriceFormatter.priceFormat;
 public class ShoppingCart {
 
     /**
-     * 장바구니를 List로 구조 변경
-     * 도전 LV1에는 Map<MenuItem, Integer>로 장바구니를 구현하여 수량을 장바구니에서 관리했지만,
-     * 튜터링을 통해 객체 개념상 수량은 MenuItem에 있는 것이 맞다고 들어서 고민 끝에 구조를 전부 변경하기로 결정
+     * 장바구니 List
+     * 장바구니에 등록된 아이템인 CartItem을 가지고 있음
      */
-    private final List<MenuItem> cart = new ArrayList<>();
+    private final List<CartItem> cart = new ArrayList<>();
 
     /**
      * 장바구니에 선택된 MenuItem과 수량을 저장
-     * 만약 장바구니에 MenuItem이 존재한다면 기존의 수량에 수량을 추가
-     * Stream을 사용하도록 코드 수정
+     * 만약 장바구니의 cartItem에 파라미터의 MenuItem이 존재한다면 기존의 수량에 수량을 추가
+     *
      * @param menuItem 선택된 MenuItem
-     * @param quantity MenuItem의 수량
+     * @param quantity 장바구니에 추가할 수량
      */
     public void addCart(MenuItem menuItem, int quantity) {
-        boolean matchResult = cart.stream().anyMatch(cartItem -> cartItem.equals(menuItem));
 
-        if (matchResult) {
-            menuItem.addQuantity(quantity);
+        Optional<CartItem> optionalCartItem = cart.stream()
+                .filter(cartItem -> cartItem.getMenuItem().equals(menuItem))
+                .findAny();
+
+        if (optionalCartItem.isPresent()) {
+            optionalCartItem.get().addQuantity(quantity);
         } else {
-            menuItem.addQuantity(quantity);
-            cart.add(menuItem);
+            cart.add(new CartItem(menuItem, quantity));
         }
 
         System.out.println(menuItem.getName() + " " + quantity + " 개가 장바구니에 추가 되었습니다.");
@@ -40,9 +44,12 @@ public class ShoppingCart {
      */
     public void showCart() {
         System.out.println("[Orders]");
-        cart.stream().forEach(menuItem -> System.out.printf("%-18s | %d개 | 상품 합계: ₩ %10s | %s%n",
+        cart.stream().forEach(cartItem -> System.out.printf("%-18s | %d개 | 상품 합계: ₩ %10s | %s%n",
                 // itemPrice(): 수량이 반영된 개별 메뉴당 합계 가격
-                menuItem.getName(), menuItem.getQuantity(), priceFormat(menuItem.itemPrice()), menuItem.getDescription()));
+                cartItem.getMenuItem().getName(),
+                cartItem.getCartQuantity(),
+                priceFormat(cartItem.itemPrice()),
+                cartItem.getMenuItem().getDescription()));
         System.out.println();
     }
 
@@ -53,7 +60,7 @@ public class ShoppingCart {
      */
     public long getTotalPrice() {
         long totalPrice = cart.stream()
-                .mapToLong(MenuItem::itemPrice)
+                .mapToLong(CartItem::itemPrice)
                 .sum();
 
         System.out.println("[Total]");
@@ -91,11 +98,11 @@ public class ShoppingCart {
      */
     public void deleteOneCartList(String cancelMenuItemName) {
         int index = IntStream.range(0, cart.size())
-                .filter(i -> cart.get(i).getName().equalsIgnoreCase(cancelMenuItemName))
+                .filter(i -> cart.get(i).getMenuItem().getName().equalsIgnoreCase(cancelMenuItemName))
                 .findFirst()
                 .getAsInt();
 
-        System.out.println(cart.get(index).getName() + " 가 장바구니에서 제거 되었습니다.");
+        System.out.println(cart.get(index).getMenuItem().getName() + " 가 장바구니에서 제거 되었습니다.");
         cart.remove(index);
     }
 

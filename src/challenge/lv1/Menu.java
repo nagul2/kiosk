@@ -37,7 +37,8 @@ public class Menu {
      * @return 조회된 MenuItem
      */
     public MenuItem findMenuItem(int input) {
-        return menuItems.get(input - 1);
+        MenuItem menuItem = menuItems.get(input - 1);
+        return new MenuItem(menuItem.getName(), menuItem.getPrice(), menuItem.getDescription());
     }
 
     /**
@@ -45,7 +46,7 @@ public class Menu {
      * @return menuItems
      */
     public List<MenuItem> findAllMenuItem() {
-        return menuItems;
+        return new ArrayList<>(menuItems);
     }
 
 }

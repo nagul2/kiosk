@@ -45,7 +45,7 @@ public class Menu {
      * @return menuItems
      */
     public List<MenuItem> findAllMenuItem() {
-        return menuItems;
+        return new ArrayList<>(menuItems);
     }
 
 }

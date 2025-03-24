@@ -1,4 +1,4 @@
-package challenge.lv2;
+package challenge.lv2.Menu;
 
 import java.util.ArrayList;
 import java.util.Collections;

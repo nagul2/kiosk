@@ -1,5 +1,9 @@
 package challenge.lv2;
 
+import challenge.lv2.Menu.Menu;
+import challenge.lv2.Menu.MenuItem;
+import challenge.lv2.kiosk.Kiosk;
+
 public class Main {
 
     public static void main(String[] args) {

@@ -1,4 +1,9 @@
-package challenge.lv2;
+package challenge.lv2.kiosk;
+
+import challenge.lv2.discount.DiscountPolicy;
+import challenge.lv2.Menu.Menu;
+import challenge.lv2.Menu.MenuItem;
+import challenge.lv2.cart.ShoppingCart;
 
 import java.util.*;
 

@@ -1,4 +1,4 @@
-package challenge.lv2;
+package challenge.lv2.discount;
 
 public enum DiscountPolicy {
 
